@@ -1,0 +1,192 @@
+:root {
+    --bg: #11111b;
+    --card-bg: #1e1e2e;
+    --sub-bg: #181825;
+    --text: #cdd6f4;
+    --subtext: #a6adc8;
+    --accent: #89b4fa;
+    --border: #313244;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+header a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.commit-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    transition: border-color 0.15s ease;
+}
+
+.commit-card:hover {
+    border-color: var(--accent);
+}
+
+.commit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--subtext);
+    margin-bottom: 0.6rem;
+}
+
+.commit-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.stats {
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.stat-add { color: var(--green); }
+.stat-del { color: var(--red); }
+
+.commit-sha {
+    font-family: monospace;
+    background: rgba(137, 180, 250, 0.1);
+    color: var(--accent);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.commit-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+}
+
+.commit-desc {
+    font-size: 0.9rem;
+    color: var(--subtext);
+    white-space: pre-line;
+    margin-bottom: 0.8rem;
+}
+
+/* Desplegable de archivos */
+details.files-box {
+    margin-top: 0.8rem;
+    background-color: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+}
+
+details.files-box summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--subtext);
+    user-select: none;
+    font-weight: 500;
+}
+
+details.files-box summary:hover {
+    color: var(--text);
+}
+
+.file-list {
+    list-style: none;
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace;
+    font-size: 0.8rem;
+    gap: 0.5rem;
+}
+
+.file-name-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.file-path {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 0.05rem 0.35rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+.file-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.badge-added { background: rgba(166, 227, 161, 0.15); color: var(--green); }
+.badge-modified { background: rgba(249, 226, 175, 0.15); color: var(--yellow); }
+.badge-removed { background: rgba(243, 139, 168, 0.15); color: var(--red); }
+.badge-renamed { background: rgba(137, 180, 250, 0.15); color: var(--accent); }
+
+.error {
+    color: var(--red);
+}
